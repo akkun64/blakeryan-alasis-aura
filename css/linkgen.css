@@ -1,0 +1,54 @@
+.linkgen-page{width:100%;min-height:100%;padding:28px 22px 40px;display:flex;justify-content:center;align-items:flex-start;color:var(--text)}
+.linkgen-card{width:min(100%,620px);margin:20px auto 0;border:1px solid var(--glass-border);border-radius:var(--glass-radius);background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-inner);overflow:visible}
+.linkgen-heading{padding:20px 20px 17px}
+.linkgen-card-header{margin:0;color:var(--text);font-size:19px;font-weight:650;letter-spacing:-.2px}
+.linkgen-heading-subtitle{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.linkgen-heading-mark{display:none}
+.linkgen-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 20px;border-top:1px solid var(--line)}
+.linkgen-filter-row:has(.linkgen-select.open){z-index:20}
+.linkgen-row-text{flex:1;min-width:0}
+.linkgen-row-title{color:var(--text);font-size:13px;font-weight:600}
+.linkgen-row-subtext{margin:4px 0 0;color:var(--muted);font-size:11.5px;line-height:1.45}
+.linkgen-row-control{flex-shrink:0}
+.linkgen-select{position:relative}
+.linkgen-select-trigger{display:flex;align-items:center;gap:9px;width:205px;height:37px;padding:0 11px;border:1px solid var(--glass-border);border-radius:8px;background:var(--input-bg);color:var(--text);font:500 12px var(--font);cursor:pointer}
+.linkgen-select-trigger:hover{border-color:var(--muted)}
+.linkgen-select-trigger:focus-visible,.linkgen-select.open .linkgen-select-trigger{outline:1px solid var(--accent);outline-offset:1px}
+.linkgen-select-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.linkgen-select-chevron{color:var(--muted);font-size:15px;transition:transform .15s}
+.linkgen-select.open .linkgen-select-chevron{transform:rotate(180deg)}
+.linkgen-select-menu{position:absolute;top:calc(100% + 5px);right:0;z-index:30;min-width:100%;max-height:250px;overflow-y:auto;padding:4px;list-style:none;border:1px solid var(--glass-border);border-radius:9px;background:var(--glass-bg-strong);box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transform:translateY(-3px);transition:opacity .12s,transform .12s}
+.linkgen-select.open .linkgen-select-menu{opacity:1;pointer-events:auto;transform:translateY(0)}
+.linkgen-select-option{display:flex;align-items:center;gap:9px;height:34px;padding:0 8px;border-radius:6px;color:var(--muted);font-size:12px;cursor:pointer}
+.linkgen-select-option:hover,.linkgen-select-option:focus{outline:none;background:var(--hover);color:var(--text)}
+.linkgen-select-option.selected{color:var(--text)}
+.linkgen-check{display:flex;align-items:center;justify-content:center;width:15px;height:15px;flex-shrink:0;border:1px solid var(--glass-border);border-radius:4px;background:var(--input-bg)}
+.linkgen-check svg{width:10px;height:10px;fill:none;stroke:var(--background);stroke-width:3;opacity:0}
+.linkgen-select-option.selected .linkgen-check{background:var(--accent);border-color:var(--accent)}
+.linkgen-select-option.selected .linkgen-check svg{opacity:1}
+.linkgen-count{display:flex;align-items:center;gap:2px;height:34px;padding:2px;border:1px solid var(--glass-border);border-radius:8px;background:var(--input-bg)}
+.linkgen-count-btn{width:29px;height:100%;border:0;border-radius:5px;background:transparent;color:var(--text);font-size:16px;cursor:pointer}
+.linkgen-count-btn:hover:not(:disabled){background:var(--hover)}
+.linkgen-count-btn:disabled{opacity:.35;cursor:default}
+.linkgen-count-value{min-width:25px;text-align:center;color:var(--text);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.linkgen-footer{display:flex;flex-direction:column;gap:11px;padding:16px 20px 18px;border-top:1px solid var(--line)}
+.linkgen-generate-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:39px;border:1px solid var(--glass-border);border-radius:8px;background:var(--accent-soft);color:var(--text);font:600 12px var(--font);cursor:pointer;transition:background .15s}
+.linkgen-generate-btn:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.linkgen-generate-btn:disabled{opacity:.55;cursor:wait}
+.linkgen-generate-icon{font-size:14px;line-height:1}
+.linkgen-status{min-height:0;color:var(--muted);font-size:11.5px;line-height:1.5}
+.linkgen-status:empty{display:none}
+.linkgen-results{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.linkgen-results-head{color:var(--muted);font-size:11.5px;font-weight:600}
+.linkgen-field{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 5px 0 9px;border:1px solid var(--line);border-radius:8px;background:var(--input-bg)}
+.linkgen-field:focus-within{border-color:var(--accent)}
+.linkgen-field-type{max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 6px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:10px}
+.linkgen-field-input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--text);font:11px var(--mono)}
+.linkgen-copy-btn{display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex-shrink:0;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}
+.linkgen-copy-btn:hover{color:var(--text);background:var(--hover)}
+.linkgen-copy-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.linkgen-copy-btn.copied{color:var(--accent);border-color:var(--accent)}
+.linkgen-notice{padding:12px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:10.5px;line-height:1.55}
+@media(max-width:560px){.linkgen-page{padding:18px 12px 30px}.linkgen-card{margin-top:8px}.linkgen-heading{padding:17px 15px 15px}.linkgen-row{gap:12px;padding:14px 15px}.linkgen-select-trigger{width:170px}.linkgen-footer{padding:14px 15px 16px}.linkgen-notice{padding:11px 15px}}
+@media(max-width:390px){.linkgen-row{align-items:flex-start;flex-direction:column;gap:10px}.linkgen-row-control,.linkgen-select,.linkgen-select-trigger{width:100%}.linkgen-select-menu{left:0;right:auto}}
+@media(prefers-reduced-motion:reduce){.linkgen-select-menu,.linkgen-select-chevron,.linkgen-generate-btn{transition:none}}

@@ -1,0 +1,94 @@
+/* Optional Christmas theme overrides. Enabled with data-christmas="on". */
+html[data-christmas="on"],
+body[data-christmas="on"] {
+  --accent: #d94b58;
+  --accent-soft: rgba(217, 75, 88, .17);
+  --aurora-1: rgba(190, 35, 54, .17);
+  --aurora-2: rgba(28, 132, 79, .13);
+  --aurora-3: rgba(225, 185, 91, .09);
+  --glass-border: rgba(226, 190, 148, .16);
+  --line: rgba(226, 190, 148, .12);
+}
+
+html[data-christmas="on"] #sidebar,
+body[data-christmas="on"] #sidebar {
+  border-color: rgba(196, 65, 76, .28);
+  background-image: linear-gradient(155deg, rgba(150, 35, 48, .12), rgba(20, 94, 59, .09));
+}
+
+html[data-christmas="on"] #browserbar,
+body[data-christmas="on"] #browserbar,
+html[data-christmas="on"] .hero-glass,
+body[data-christmas="on"] .hero-glass,
+html[data-christmas="on"] .set-card,
+body[data-christmas="on"] .set-card {
+  border-color: rgba(210, 160, 111, .2);
+}
+
+html[data-christmas="on"] .nav-item.active,
+body[data-christmas="on"] .nav-item.active {
+  background: linear-gradient(110deg, rgba(190, 42, 57, .22), rgba(24, 125, 76, .18));
+  color: #f4d9b2;
+}
+
+html[data-christmas="on"] .grad,
+body[data-christmas="on"] .grad {
+  background-image: linear-gradient(95deg, #f1d7a6 10%, #d94b58 52%, #55b982 92%);
+}
+
+html[data-christmas="on"] .switch.on,
+body[data-christmas="on"] .switch.on {
+  background: rgba(36, 139, 82, .22);
+  border-color: rgba(74, 184, 116, .5);
+}
+
+html[data-christmas="on"] .switch.on::after,
+body[data-christmas="on"] .switch.on::after {
+  background: #55bd82;
+}
+
+html[data-christmas="on"] .swatch.active,
+body[data-christmas="on"] .swatch.active {
+  outline: 2px solid #d94b58;
+  outline-offset: 3px;
+}
+
+/* A quiet snowfall layer; it never intercepts clicks or scrolling. */
+html[data-christmas="on"] body::before,
+body[data-christmas="on"]::before {
+  content: "";
+  position: fixed;
+  inset: -100% 0 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: .34;
+  background-image:
+    radial-gradient(2px 2px at 18px 32px, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 78px 118px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 142px 68px, #fff 98%, transparent),
+    radial-gradient(1px 1px at 210px 158px, #fff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 268px 24px, #fff 98%, transparent);
+  background-size: 310px 210px;
+  animation: alasis-christmas-snow 22s linear infinite;
+}
+
+@keyframes alasis-christmas-snow {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(18px, 210px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-christmas="on"] body::before,
+  body[data-christmas="on"]::before { animation: none; }
+}
+
+html[data-christmas="on"] body[data-theme],
+html[data-christmas="on"] #app {
+  --accent: #d94b58 !important;
+  --accent-soft: rgba(217, 75, 88, .17) !important;
+  --aurora-1: rgba(190, 35, 54, .17) !important;
+  --aurora-2: rgba(28, 132, 79, .13) !important;
+  --aurora-3: rgba(225, 185, 91, .09) !important;
+  --glass-border: rgba(226, 190, 148, .16) !important;
+  --line: rgba(226, 190, 148, .12) !important;
+}

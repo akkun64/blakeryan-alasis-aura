@@ -1,0 +1,608 @@
+.vm-account-status {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#vm-lab {
+  width: 100%;
+}
+
+.vm-gate {
+  width: min(620px, 100%);
+  margin: 10vh auto 0;
+  padding: 42px 34px;
+  text-align: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-inner);
+}
+
+.vm-gate-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+  border-radius: 15px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.vm-gate-icon .lucide-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.vm-gate h3 {
+  margin: 0 0 7px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.vm-gate p {
+  max-width: 430px;
+  margin: 0 auto 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.vm-gate .glass-btn {
+  margin: 0 4px;
+}
+
+.vm-gate .glass-btn .lucide-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.vm-toolbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.vm-toolbar h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.vm-toolbar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.vm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 11px;
+}
+
+.vm-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 122px;
+  padding: 15px;
+  text-align: left;
+  border: 1px solid var(--glass-border);
+  border-radius: 17px;
+  background: var(--glass-bg);
+  color: var(--text);
+  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+
+.vm-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--glass-border));
+  background: var(--glass-bg-strong);
+}
+
+.vm-card.active {
+  border-color: var(--accent);
+  background: var(--glass-bg-strong);
+}
+
+.vm-card-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.vm-card-icon .lucide-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.vm-card-copy {
+  min-width: 0;
+  padding-right: 17px;
+}
+
+.vm-card-copy strong,
+.vm-card-copy span,
+.vm-card-copy p {
+  display: block;
+}
+
+.vm-card-copy strong {
+  font-size: 13px;
+}
+
+.vm-card-copy span {
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.vm-card-copy p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.vm-card-arrow {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  color: var(--muted);
+}
+
+.vm-card-arrow .lucide-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.vm-shell {
+  margin-top: 15px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: #05060a;
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+}
+
+.vm-shell-head {
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 11px 9px 15px;
+  border-bottom: 1px solid var(--line);
+  background: var(--glass-bg-strong);
+}
+
+.vm-shell-head strong,
+.vm-shell-head span {
+  display: block;
+}
+
+.vm-shell-head strong {
+  font-size: 12px;
+}
+
+.vm-shell-head span {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.vm-shell-head .glass-btn {
+  padding: 7px 10px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.vm-frame {
+  display: block;
+  width: 100%;
+  height: min(700px, calc(100vh - 270px));
+  min-height: 520px;
+  border: 0;
+  background: #000;
+}
+
+@media (max-width: 700px) {
+  .vm-account-status {
+    display: none;
+  }
+
+  .vm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vm-gate {
+    margin-top: 5vh;
+    padding: 32px 20px;
+  }
+
+  .vm-shell-head {
+    align-items: flex-start;
+  }
+
+  .vm-frame {
+    min-height: 430px;
+  }
+}
+
+.account-shell {
+  width: min(620px, 100%);
+  margin: 10vh auto 0;
+  padding: 38px 34px;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-inner);
+  text-align: center;
+}
+
+.account-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.account-icon .lucide-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.account-shell h2 {
+  margin: 0 0 7px;
+  font-size: 20px;
+}
+
+.account-shell p {
+  max-width: 440px;
+  margin: 0 auto 19px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.account-status {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.account-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.account-actions .glass-btn .lucide-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.account-user {
+  margin: 0 auto 16px;
+  padding: 9px 12px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-auth {
+  width: min(420px, 100%);
+  margin: 18px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 9px;
+  text-align: left;
+}
+
+.account-auth-title {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.account-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+}
+
+.account-input:focus {
+  border-color: var(--accent);
+}
+
+.account-auth-message {
+  min-height: 16px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.vm-card:disabled,
+.vm-card.vm-card-disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.vm-card:disabled:hover,
+.vm-card.vm-card-disabled:hover {
+  transform: none;
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+}
+
+.vm-screen {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 520px;
+  max-height: min(760px, calc(100vh - 260px));
+  padding: 12px;
+  overflow: auto;
+  box-sizing: border-box;
+  background: #000;
+  color: #fff;
+}
+
+.vm-screen > div {
+  flex: 0 0 auto;
+  color: #fff;
+}
+
+.vm-screen canvas {
+  max-width: 100%;
+  image-rendering: pixelated;
+}
+
+#vm-runtime-status {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vm-frame {
+  display: block;
+  width: 100%;
+  height: min(760px, calc(100vh - 250px));
+  min-height: 520px;
+  border: 0;
+  background: #050505;
+}
+
+
+.hyperbeam-mount {
+  width: 100%;
+  height: min(760px, calc(100vh - 250px));
+  min-height: 520px;
+  overflow: hidden;
+  background: #000;
+}
+
+.hyperbeam-mount iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .hyperbeam-mount {
+    min-height: 430px;
+  }
+}
+
+
+/* VM toolbar controls */
+.vm-toolbar {
+  justify-content: space-between;
+  gap: 16px;
+}
+.vm-toolbar > div {
+  min-width: 0;
+}
+.vm-stop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 112px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 112, 112, .28);
+  border-radius: 10px;
+  background: rgba(220, 65, 65, .10);
+  color: #ffaaaa;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease, opacity .16s ease;
+}
+.vm-stop-btn .lucide-icon {
+  width: 14px;
+  height: 14px;
+}
+.vm-stop-btn:hover:not(:disabled) {
+  background: rgba(220, 65, 65, .19);
+  border-color: rgba(255, 112, 112, .48);
+}
+.vm-stop-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.vm-stop-btn:focus-visible {
+  outline: 2px solid rgba(255, 130, 130, .8);
+  outline-offset: 3px;
+}
+.vm-stop-btn:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.vm-stop-btn.is-stopping .lucide-icon {
+  animation: vm-stop-spin 1s linear infinite;
+}
+@keyframes vm-stop-spin { to { transform: rotate(360deg); } }
+@media (max-width: 520px) {
+  .vm-toolbar { align-items: flex-start; }
+  .vm-stop-btn { min-width: 100px; padding: 0 10px; }
+}
+
+
+/* Fullscreen VM player */
+.vm-shell-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+.vm-fullscreen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+.vm-fullscreen-btn .lucide-icon {
+  width: 13px;
+  height: 13px;
+}
+.vm-shell:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #05060a;
+}
+.vm-shell:fullscreen .vm-screen {
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  overflow: auto;
+}
+.vm-shell:fullscreen .vm-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.vm-shell:fullscreen .vm-firefox-frame {
+  display: block;
+}
+.vm-card:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+  transform: none;
+}
+.vm-card:disabled:hover {
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+}
+@media (max-width: 700px) {
+  .vm-shell-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+
+/* Compact VM header status + fullscreen control */
+.vm-shell-head .vm-shell-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 8px;
+  min-width: 0;
+}
+.vm-shell-head .vm-shell-actions > #vm-runtime-status {
+  display: inline-block;
+  margin: 0;
+  max-width: min(34vw, 260px);
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vm-shell-head .vm-fullscreen-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.vm-shell-head .vm-fullscreen-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.vm-shell-head .vm-fullscreen-btn .lucide-icon {
+  width: 14px;
+  height: 14px;
+}
+.vm-shell-head .vm-fullscreen-btn span {
+  display: none;
+}
+@media (max-width: 520px) {
+  .vm-shell-head .vm-shell-actions { gap: 6px; }
+  .vm-shell-head .vm-shell-actions > #vm-runtime-status { max-width: 42vw; }
+}

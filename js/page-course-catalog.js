@@ -1,0 +1,9 @@
+(() => {
+  window.AlasisPageRuntime.mount({
+    markup: "<section id=\"view-movies\" class=\"view active movies-view\"><div class=\"movies-app\"><header class=\"movies-head\"><div><h2>Shows</h2><p>Browse the catalog.</p></div><div class=\"movies-tools\"><select id=\"movies-type\" aria-label=\"Choose Shows or TV\"><option value=\"movie\">Films</option><option value=\"tv\">TV Shows</option></select><label class=\"movies-search\"><span data-icon=\"search\"></span><input id=\"movies-search-input\" type=\"search\" placeholder=\"Search titles\" autocomplete=\"off\" spellcheck=\"false\"></label></div></header><div class=\"movies-catalog\"><div class=\"movies-section-label\" id=\"movies-section-label\">Trending</div><div class=\"movies-status\" id=\"movies-status\" role=\"status\">Loading catalog…</div><div class=\"movies-grid\" id=\"movies-grid\"></div><button class=\"movies-watch\" id=\"movies-load-more\" type=\"button\" hidden>Load more</button></div><form class=\"movies-form\" id=\"movies-form\"><input id=\"movies-id\" type=\"text\" inputmode=\"text\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"IMDb or TMDB ID\" aria-label=\"IMDb or TMDB ID\" required><button class=\"movies-watch\" type=\"submit\">Watch ID</button></form><div class=\"movies-player-shell\" id=\"movies-player-shell\" hidden><iframe id=\"movies-frame\" class=\"movies-frame\" title=\"Shows and TV player\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture\" allowfullscreen loading=\"lazy\" hidden></iframe></div></div></section>",
+    scripts: ["/js/settings.js?v=15", "/js/engine.js?v=10", "/js/course-catalog.js?v=14"],
+    init: () => {
+      window.AlasisMovies?.init();
+    }
+  });
+})();

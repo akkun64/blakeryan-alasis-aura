@@ -1,0 +1,670 @@
+
+#app {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+}
+
+#sidebar {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  margin: 12px 0 12px 12px;
+  border-radius: var(--glass-radius);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-inner);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 10px 12px;
+  gap: 4px;
+  z-index: 5;
+}
+
+.side-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 8px 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 72px;
+  height: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.brand-orb {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: block;
+}
+
+.brand-text {
+  color: var(--text);
+  font-weight: 650;
+  font-size: 16.5px;
+  letter-spacing: 0.4px;
+}
+
+#side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.16s ease, color 0.16s ease;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.nav-item.active .nav-icon {
+  color: var(--accent);
+}
+
+.nav-icon {
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.side-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+#engine-pills {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+}
+
+#engine-pills .pill {
+  flex: 1;
+  justify-content: center;
+  background: transparent;
+  border-radius: 9px;
+  padding: 6px 4px;
+  font-size: 10.5px;
+}
+
+#engine-pills .pill.active {
+  background: var(--accent-soft);
+  color: var(--text);
+  border-color: transparent;
+}
+
+.side-meta {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+  opacity: 0.65;
+}
+
+#main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 12px 0;
+  gap: 12px;
+}
+
+#app.browsing #viewstack {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#browserbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--glass-radius);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-inner);
+  z-index: 5;
+  min-height: 50px;
+}
+
+#in-app-tabs {
+  display: flex;
+  flex: 0 1 auto;
+  gap: 4px;
+  min-width: 0;
+  max-width: 38%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+#in-app-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.iatab {
+  display: flex;
+  flex: 0 1 150px;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 150px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.iatab .t-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.iatab .t-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iatab .t-close {
+  display: grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.iatab:hover {
+  background: var(--hover);
+}
+
+.iatab.active {
+  border-color: var(--glass-border);
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.iatab .t-close {
+  opacity: 0.5;
+  font-size: 11px;
+  padding: 0 1px;
+}
+
+.iatab .t-close:hover {
+  opacity: 1;
+}
+
+#omnibox-wrap {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+  transition: border-color 0.16s ease;
+}
+
+#omnibox-wrap:focus-within {
+  border-color: var(--accent);
+}
+
+#omnibox {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13px;
+}
+
+#omnibox-lock {
+  font-size: 10px;
+  color: #b8bdca;
+  opacity: 0.95;
+}
+
+
+
+#bar-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 14px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* VPN badge - Opera GX's wordmark plate, drawn with Alasis chrome tokens:
+   a hairline mono label when off, one flat accent plate when on. No fill, no
+   halo or inner highlight when idle, so it sits beside the icon buttons as a
+   label rather than a second button. */
+#btn-vpn {
+  display: grid;
+  flex: 0 0 auto;
+  align-self: center;
+  place-items: center;
+  height: 20px;
+  margin-right: 3px;
+  padding: 0 5px 0 6px;
+  border: 1px solid color-mix(in srgb, var(--muted) 34%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 9px/1 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+#btn-vpn:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 28%, transparent);
+  background: var(--hover);
+}
+
+#btn-vpn[aria-pressed="true"],
+#btn-vpn[aria-pressed="true"]:hover {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--accent) 72%, #000);
+  background: var(--accent);
+}
+
+#viewstack {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: auto;
+  padding: 24px 28px 44px;
+  scroll-behavior: smooth;
+}
+
+.view.active {
+  display: block;
+}
+
+#frame-host {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.frame-wrap {
+  position: absolute;
+  
+  inset: 74px 12px 12px calc(var(--sidebar-w) + 24px);
+  display: none;
+  flex-direction: column;
+  border-radius: var(--glass-radius);
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  pointer-events: auto;
+}
+
+.frame-wrap.active {
+  display: flex;
+}
+
+.frame-wrap iframe {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.frame-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  opacity: 0.8;
+  transition: width 0.25s ease;
+  z-index: 3;
+}
+
+
+.side-discord {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--text);
+  background: var(--input-bg);
+  font-size: 12px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease;
+}
+.side-discord [data-icon] { width: 16px; height: 16px; }
+.side-discord:hover { background: var(--hover); border-color: var(--glass-border); }
+.side-discord:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+#media-controls {
+  display: none;
+  align-items: center;
+  flex: 0 1 330px;
+  width: 330px;
+  min-width: 220px;
+  max-width: 38%;
+  height: 30px;
+  gap: 8px;
+  padding-left: 10px;
+  margin-left: 8px;
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+
+#media-controls:not([hidden]) {
+  display: flex;
+}
+
+#media-art,
+#media-art-fallback {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  color: var(--muted);
+}
+
+#media-art-fallback {
+  display: grid;
+  place-items: center;
+  background: var(--hover);
+}
+
+#media-art-fallback[hidden] {
+  display: none;
+}
+
+.media-track-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.media-track-info strong,
+.media-track-info small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-track-info strong {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.media-track-info small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.media-buttons {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+}
+
+.media-buttons button {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.media-buttons button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.media-buttons #media-toggle {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.media-buttons .lucide-icon,
+#media-art-fallback .lucide-icon {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 1119px), (max-height: 639px) {
+  #media-controls {
+    display: none !important;
+  }
+}
+
+
+#sidebar-tabs[hidden] {
+  display: none !important;
+}
+
+#sidebar-tabs {
+  display: flex;
+  flex: 1 1 150px;
+  flex-direction: column;
+  min-height: 90px;
+  margin: 8px 2px 4px;
+  overflow: hidden;
+}
+
+.sidebar-tabs-head {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+#sidebar-tab-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.side-tab {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.side-tab:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.side-tab.active {
+  position: relative;
+  border-color: var(--glass-border);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.side-tab.active::before {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 0;
+  width: 2px;
+  border-radius: 3px;
+  background: var(--accent);
+  content: "";
+}
+
+.side-tab .t-icon,
+.side-tab .t-icon-fallback {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.side-tab .t-icon-fallback {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.side-tab .t-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-tab .t-close {
+  display: grid;
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  opacity: .55;
+  cursor: pointer;
+}
+
+.side-tab .t-close:hover {
+  background: var(--hover);
+  opacity: 1;
+}
+
+#app[data-tabs-layout="sidebar"] #in-app-tabs {
+  display: none;
+}
+
+#app[data-tabs-layout="top"] #sidebar-tabs {
+  display: none;
+}
+
+#in-app-tabs .t-icon,
+#in-app-tabs .t-icon-fallback {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+#in-app-tabs .t-icon-fallback {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}

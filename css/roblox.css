@@ -1,0 +1,52 @@
+.roblox-view{display:flex;flex-direction:column;gap:14px;min-height:100%;padding:8px 0 18px}
+.roblox-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:2px 0}
+.roblox-heading h2{margin:0;color:var(--text);font-size:22px;font-weight:700;letter-spacing:-.035em}
+.roblox-heading span{display:block;margin-top:3px;color:var(--muted);font-size:12px}
+.roblox-open-site{flex:none;color:var(--muted);font-size:11px;text-decoration:none}
+.roblox-open-site:hover{color:var(--accent)}
+.roblox-tabs{display:flex;gap:5px;border-bottom:1px solid var(--line)}
+.roblox-tabs button{padding:9px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.roblox-tabs button.active{border-bottom-color:var(--accent);color:var(--text)}
+.roblox-search{display:flex;align-items:center;gap:8px;width:100%;max-width:620px}
+.roblox-search input{min-width:0;flex:1;height:42px;padding:0 13px;border:1px solid var(--line);border-radius:9px;outline:none;background:var(--glass-bg);color:var(--text);font:inherit;font-size:13px}
+.roblox-search input:focus{border-color:var(--accent)}
+.roblox-search button{display:grid;width:42px;height:42px;flex:0 0 42px;place-items:center;border:1px solid var(--line);border-radius:9px;background:var(--glass-bg-strong);color:var(--text);cursor:pointer}
+.roblox-search button:hover{border-color:var(--accent)}
+.roblox-search button:disabled{opacity:.5;cursor:wait}
+.roblox-search button svg{width:17px;height:17px}
+.roblox-results-meta{min-height:16px;color:var(--muted);font-size:11px}
+.roblox-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px 14px;align-content:start}
+.roblox-empty{grid-column:1/-1;padding:22px 0;color:var(--muted);font-size:12px}
+.roblox-game{min-width:0}
+.roblox-game-link{display:block;color:inherit;text-decoration:none}
+.roblox-thumbnail{overflow:hidden;display:grid;aspect-ratio:16/9;place-items:center;border-radius:10px;background:var(--glass-bg-strong);color:var(--muted);font-size:11px;font-weight:700}
+.roblox-thumbnail img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .18s ease}
+.roblox-game-link:hover .roblox-thumbnail img{transform:scale(1.035)}
+.roblox-game-details{padding:8px 1px 0}
+.roblox-game-details h3{overflow:hidden;margin:0 0 4px;color:var(--text);font-size:12px;font-weight:650;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.roblox-creator,.roblox-stats{overflow:hidden;margin:0;color:var(--muted);font-size:10px;line-height:1.55;text-overflow:ellipsis;white-space:nowrap}
+.roblox-description{display:-webkit-box;overflow:hidden;margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.roblox-game-link:hover h3{color:var(--accent)}
+.roblox-person{display:flex;min-width:0;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--glass-bg);color:inherit;text-decoration:none}
+.roblox-person:hover{border-color:var(--accent)}
+.roblox-avatar{display:grid;width:52px;height:52px;flex:none;overflow:hidden;place-items:center;border-radius:50%;background:var(--glass-bg-strong);color:var(--muted);font-weight:700}
+.roblox-avatar img{width:100%;height:100%;object-fit:cover}
+.roblox-person-details{display:flex;min-width:0;flex-direction:column;gap:3px}
+.roblox-person-details strong{overflow:hidden;color:var(--text);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.roblox-person-details small{overflow:hidden;color:var(--muted);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.roblox-verified{color:var(--accent);font-size:9px}
+.roblox-nav-icon{display:grid;width:18px;height:18px;place-items:center;flex:none;color:currentColor}
+.roblox-nav-icon svg{display:block;width:18px;height:18px;fill:currentColor}
+@media(max-width:560px){.roblox-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}.roblox-heading h2{font-size:20px}.roblox-person{padding:8px}.roblox-avatar{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.roblox-thumbnail img{transition:none}}
+.roblox-play-panel{max-width:620px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--glass-bg)}
+.roblox-play-panel[hidden]{display:none}
+.roblox-play-form label{display:block;margin-bottom:8px;color:var(--text);font-size:12px;font-weight:650}
+.roblox-play-form>div{display:flex;gap:8px}
+.roblox-play-form input{min-width:0;flex:1;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--glass-bg-strong);color:var(--text);font:inherit;font-size:13px}
+.roblox-play-form button{padding:0 16px;border:1px solid var(--line);border-radius:9px;background:var(--glass-bg-strong);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.roblox-play-form button:disabled{opacity:.45;cursor:not-allowed}
+.roblox-play-status{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.roblox-tabs button{white-space:nowrap}
+
+.roblox-brand{display:flex;align-items:center;gap:11px;min-width:0}.roblox-brand>img{display:block;width:28px;height:28px;flex:0 0 28px;color:var(--text)}

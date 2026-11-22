@@ -1,0 +1,1 @@
+#viewstack{position:relative;flex:1;min-height:0;overflow:hidden;visibility:visible;pointer-events:auto}.section-page{position:absolute;inset:0;width:100%;height:100%;display:none;border:0;background:transparent;opacity:0}.section-page.active{display:block}.section-page.loaded{opacity:1;transition:opacity .12s ease}

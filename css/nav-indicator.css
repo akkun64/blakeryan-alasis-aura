@@ -1,0 +1,20 @@
+.nav-item {
+  position: relative;
+}
+
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .nav-item.active::before {
+    display: none;
+  }
+}
